@@ -13,11 +13,11 @@ public class SumAndAverage {
 	}
 
 	// Question 19: the correct average with a (double) cast; on an empty array 0.0 / 0 -> NaN
-	static double average(int[] arr) {
-		int total = 0;
+	static double avg(int[] arr) {
+		int sum = 0;
 		for (int i = 0; i < arr.length; i++)
-			total += arr[i];
-		return (double) total / arr.length;
+			sum += arr[i];
+		return (double) sum / arr.length;
 	}
 
 	public static void main(String[] args) {
@@ -41,9 +41,9 @@ public class SumAndAverage {
 		System.out.println(avg + " " + above);          // 70.0 3
 
 		System.out.println(averageFaulty(new int[]{4, 7, 2, 6}));  // 4.0 (wrong)
-		System.out.println(average(new int[]{4, 7, 2, 6}));        // 4.75
-		System.out.println(average(new int[]{5, 6}));              // 5.5
-		System.out.println(average(new int[0]));                   // NaN
+		System.out.println(avg(new int[]{4, 7, 2, 6}));        // 4.75
+		System.out.println(avg(new int[]{5, 6}));              // 5.5
+		System.out.println(avg(new int[0]));                   // NaN
 	}
 }
 

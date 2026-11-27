@@ -14,13 +14,13 @@ public class MinMax {
 		return minimum;
 	}
 
-	// Question 17: starting with largest = 0 gives a wrong result if all elements are negative
-	static int largestElement(int[] arr) {
-		int largest = 0;   // instead of arr[0] (FAULTY start)
+	// Question 17: starting with max = 0 gives a wrong result if all elements are negative
+	static int findMax(int[] arr) {
+		int max = 0;   // instead of arr[0] (FAULTY start)
 		for (int i = 0; i < arr.length; i++)
-			if (arr[i] > largest)
-				largest = arr[i];
-		return largest;
+			if (arr[i] > max)
+				max = arr[i];
+		return max;
 	}
 
 	public static void main(String[] args) {
@@ -49,7 +49,7 @@ public class MinMax {
 		System.out.println(findMinimum(new int[]{7, 3, 9, 1, 4}));     // 1
 
 		int[] negatives = {-8, -3, -5};
-		System.out.println(largestElement(negatives));  // 0 (not in the array!)
+		System.out.println(findMax(negatives));  // 0 (not in the array!)
 		int correct = negatives[0];                     // correct: start with the first element
 		for (int x : negatives) if (x > correct) correct = x;
 		System.out.println(correct);                    // -3

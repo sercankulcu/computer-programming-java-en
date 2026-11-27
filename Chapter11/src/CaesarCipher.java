@@ -6,20 +6,20 @@ public class CaesarCipher {
 	public static void main(String[] args) {
 		String text = "yazilim";
 		int shift = 3;
-		StringBuilder encrypted = new StringBuilder();
+		StringBuilder enc = new StringBuilder();
 		for (int i = 0; i < text.length(); i++) {
 			char c = text.charAt(i);
-			if (c < 'a' || c > 'z') { encrypted.append(c); continue; }
+			if (c < 'a' || c > 'z') { enc.append(c); continue; }
 			int pos = (c - 'a' + shift) % 26;     // wraps to the start after 'z'
 			char next = (char) ('a' + pos);
-			encrypted.append(next);
+			enc.append(next);
 		}
-		System.out.println(encrypted);            // bdclolp
+		System.out.println(enc);            // bdclolp
 
 		// Decryption: shift in the opposite direction; + 26 so it does not go negative
 		StringBuilder decrypted = new StringBuilder();
-		for (int i = 0; i < encrypted.length(); i++) {
-			char c = encrypted.charAt(i);
+		for (int i = 0; i < enc.length(); i++) {
+			char c = enc.charAt(i);
 			int pos = (c - 'a' - shift + 26) % 26;
 			decrypted.append((char) ('a' + pos));
 		}
@@ -28,13 +28,13 @@ public class CaesarCipher {
 		// Question 27: shift = 2
 		String text2 = "kaz";
 		int shift2 = 2;
-		StringBuilder encrypted2 = new StringBuilder();
+		StringBuilder enc2 = new StringBuilder();
 		for (int i = 0; i < text2.length(); i++) {
 			char c = text2.charAt(i);
 			int pos = (c - 'a' + shift2) % 26;
-			encrypted2.append((char) ('a' + pos));
+			enc2.append((char) ('a' + pos));
 		}
-		System.out.println(encrypted2);           // mcb
+		System.out.println(enc2);           // mcb
 	}
 }
 
